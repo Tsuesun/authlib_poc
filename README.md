@@ -7,16 +7,19 @@ This POC demonstrates a **critical security vulnerability** in Authlib's Django 
 **Severity**: Critical
 **Impact**: Complete authentication bypass, privilege escalation
 **Affected**: Authlib Django OAuth2 integration (confirmed in v1.6.7)
-**Vulnerable Code**: `authlib/integrations/django_client/apps.py` lines 90-99
+**Vulnerable Code**: `authlib/integrations/django_client/apps.py`
 **Vulnerable Method**: `DjangoOAuth2App.authorize_access_token()`
+**GitHub Location**: [apps.py#L134](https://github.com/authlib/authlib/blob/main/authlib/integrations/django_client/apps.py#L134) (line numbers vary by version; v1.6.7 installed locally is lines 90-99)
 
 ## Vulnerability Details
 
 ### The Vulnerable Code
 
 ```python
-# From authlib/integrations/django_client/apps.py:90-99
+# From authlib/integrations/django_client/apps.py
 # Method: DjangoOAuth2App.authorize_access_token()
+# GitHub: https://github.com/authlib/authlib/blob/main/authlib/integrations/django_client/apps.py#L134
+# Installed v1.6.7: lines 90-99
 if "id_token" in token and "nonce" in state_data:
     userinfo = self.parse_id_token(
         token,
